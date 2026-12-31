@@ -1,0 +1,2828 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Atelier Vow — Wedding Planner Suite</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #faf7f2;
+      --bg-elevated: #f3ede4;
+      --surface: #ffffff;
+      --border: #e7dfd4;
+      --border-strong: #d6cab8;
+      --text: #241f1c;
+      --text-muted: #6c625a;
+      --text-soft: #91867c;
+      --accent: #9c5f4c;
+      --accent-hover: #834d3d;
+      --accent-soft: #f5ebe7;
+      --sage: #4f6d5a;
+      --sage-soft: #eaf1ec;
+      --amber: #a86a1f;
+      --amber-soft: #fbf1e2;
+      --danger: #a93f3b;
+      --danger-soft: #fbeae9;
+      --shadow-sm: 0 1px 2px rgba(36, 31, 28, 0.04);
+      --shadow-md: 0 8px 28px rgba(36, 31, 28, 0.07);
+      --shadow-lg: 0 20px 60px rgba(36, 31, 28, 0.14);
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 18px;
+      --font-serif: "Cormorant Garamond", Georgia, serif;
+      --font-sans: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      min-height: 100%;
+      background: var(--bg);
+      color: var(--text);
+      font-family: var(--font-sans);
+      font-size: 14px;
+      line-height: 1.5;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+    }
+
+    a {
+      color: var(--accent);
+      text-decoration: none;
+    }
+
+    .hidden {
+      display: none !important;
+    }
+
+    /* Typography helpers */
+    .serif {
+      font-family: var(--font-serif);
+    }
+
+    /* Buttons */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 9px 16px;
+      border-radius: var(--radius-sm);
+      border: 1px solid transparent;
+      font-weight: 600;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease, color 0.15s ease;
+      white-space: nowrap;
+    }
+
+    .btn:active:not(:disabled) {
+      transform: translateY(1px);
+    }
+
+    .btn:disabled {
+      opacity: 0.55;
+      cursor: not-allowed;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+    }
+
+    .btn-primary:hover:not(:disabled) {
+      background: var(--accent-hover);
+    }
+
+    .btn-secondary {
+      background: var(--surface);
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .btn-secondary:hover:not(:disabled) {
+      background: var(--bg-elevated);
+    }
+
+    .btn-sage {
+      background: var(--sage);
+      color: #fff;
+    }
+
+    .btn-sage:hover:not(:disabled) {
+      background: #405949;
+    }
+
+    .btn-danger {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(169, 63, 59, 0.18);
+    }
+
+    .btn-danger:hover:not(:disabled) {
+      background: var(--danger);
+      color: #fff;
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      padding: 6px 10px;
+    }
+
+    .btn-ghost:hover:not(:disabled) {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .btn-sm {
+      padding: 6px 11px;
+      font-size: 12px;
+      border-radius: 7px;
+    }
+
+    .btn-block {
+      width: 100%;
+      padding: 11px 16px;
+    }
+
+    /* Form controls */
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      margin-bottom: 14px;
+    }
+
+    .field label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-muted);
+      letter-spacing: 0.02em;
+    }
+
+    .input, .select, .textarea {
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: var(--radius-sm);
+      border: 1px solid var(--border-strong);
+      background: #fff;
+      font-size: 13.5px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus, .select:focus, .textarea:focus {
+      border-color: var(--accent);
+      box-shadow: 0 0 0 3px rgba(156, 95, 76, 0.13);
+    }
+
+    .textarea {
+      resize: vertical;
+      min-height: 76px;
+    }
+
+    .password-wrap {
+      position: relative;
+    }
+
+    .password-wrap .input {
+      padding-right: 48px;
+    }
+
+    .password-toggle {
+      position: absolute;
+      right: 8px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 34px;
+      height: 34px;
+      border: none;
+      border-radius: 7px;
+      background: transparent;
+      color: var(--text-muted);
+      cursor: pointer;
+      display: grid;
+      place-items: center;
+      font-size: 17px;
+    }
+
+    .password-toggle:hover {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 12px;
+    }
+
+    /* Badges */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 600;
+      letter-spacing: 0.02em;
+      text-transform: capitalize;
+    }
+
+    .badge-planner {
+      background: var(--accent-soft);
+      color: var(--accent);
+    }
+
+    .badge-couple {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-vendor {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-planning {
+      background: var(--amber-soft);
+      color: var(--amber);
+    }
+
+    .badge-confirmed {
+      background: var(--sage-soft);
+      color: var(--sage);
+    }
+
+    .badge-cancelled {
+      background: var(--danger-soft);
+      color: var(--danger);
+    }
+
+    .badge-neutral {
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+    }
+
+    /* Alerts */
+    .alert {
+      padding: 11px 14px;
+      border-radius: var(--radius-sm);
+      font-size: 13px;
+      margin-bottom: 14px;
+      border: 1px solid transparent;
+    }
+
+    .alert-error {
+      background: var(--danger-soft);
+      color: var(--danger);
+      border-color: rgba(169, 63, 59, 0.2);
+    }
+
+    .alert-success {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border-color: rgba(79, 109, 90, 0.2);
+    }
+
+    .alert-info {
+      background: var(--amber-soft);
+      color: #7c4d14;
+      border-color: rgba(168, 106, 31, 0.2);
+    }
+
+    /* Auth Screen */
+    .auth-screen {
+      min-height: 100vh;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 28px 18px;
+      background:
+        radial-gradient(circle at 12% 18%, rgba(156, 95, 76, 0.08), transparent 40%),
+        radial-gradient(circle at 88% 82%, rgba(79, 109, 90, 0.09), transparent 42%),
+        var(--bg);
+    }
+
+    .auth-shell {
+      width: 100%;
+      max-width: 960px;
+      display: grid;
+      grid-template-columns: 1.05fr 1fr;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      overflow: hidden;
+      box-shadow: var(--shadow-lg);
+    }
+
+    .auth-brand {
+      background: linear-gradient(155deg, #2d2521 0%, #3d2f28 55%, #5b3b30 100%);
+      color: #f9f3eb;
+      padding: 46px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .auth-brand::after {
+      content: "";
+      position: absolute;
+      width: 280px;
+      height: 280px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 240, 224, 0.14);
+      right: -95px;
+      bottom: -95px;
+      pointer-events: none;
+    }
+
+    .auth-brand::before {
+      content: "";
+      position: absolute;
+      width: 190px;
+      height: 190px;
+      border-radius: 50%;
+      border: 1px solid rgba(255, 240, 224, 0.1);
+      right: -50px;
+      bottom: -50px;
+      pointer-events: none;
+    }
+
+    .brand-mark {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-monogram {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      background: rgba(255, 245, 235, 0.14);
+      border: 1px solid rgba(255, 245, 235, 0.28);
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 19px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .brand-title {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      letter-spacing: 0.01em;
+    }
+
+    .auth-hero h1 {
+      font-family: var(--font-serif);
+      font-size: 42px;
+      font-weight: 600;
+      line-height: 1.08;
+      margin: 26px 0 14px;
+      letter-spacing: -0.01em;
+    }
+
+    .auth-hero p {
+      color: rgba(249, 243, 235, 0.78);
+      margin: 0;
+      font-size: 14px;
+      max-width: 340px;
+    }
+
+    .auth-rules {
+      margin-top: 32px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      position: relative;
+      z-index: 1;
+    }
+
+    .auth-rule {
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      font-size: 12.5px;
+      color: rgba(249, 243, 235, 0.85);
+    }
+
+    .auth-rule-dot {
+      width: 18px;
+      height: 18px;
+      border-radius: 50%;
+      background: rgba(255, 245, 235, 0.15);
+      display: grid;
+      place-items: center;
+      font-size: 10px;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    .auth-panel {
+      padding: 40px 42px;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+    }
+
+    .auth-tabs {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      background: var(--bg-elevated);
+      padding: 4px;
+      border-radius: 10px;
+      margin-bottom: 24px;
+    }
+
+    .auth-tab {
+      padding: 8px 12px;
+      border: none;
+      background: transparent;
+      border-radius: 7px;
+      font-weight: 600;
+      font-size: 13px;
+      color: var(--text-muted);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .auth-tab.active {
+      background: var(--surface);
+      color: var(--text);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .auth-footnote {
+      margin-top: 16px;
+      font-size: 12px;
+      color: var(--text-soft);
+      text-align: center;
+    }
+
+    /* Main App Layout */
+    .app-shell {
+      display: grid;
+      grid-template-columns: 248px 1fr;
+      min-height: 100vh;
+    }
+
+    .sidebar {
+      background: var(--surface);
+      border-right: 1px solid var(--border);
+      display: flex;
+      flex-direction: column;
+      padding: 22px 16px;
+      position: sticky;
+      top: 0;
+      height: 100vh;
+    }
+
+    .sidebar-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 4px 8px 20px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 18px;
+    }
+
+    .sidebar-brand .brand-monogram {
+      background: var(--accent-soft);
+      border-color: rgba(156, 95, 76, 0.25);
+      color: var(--accent);
+    }
+
+    .sidebar-brand .brand-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 700;
+      line-height: 1.05;
+    }
+
+    .sidebar-brand .brand-sub {
+      font-size: 10.5px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--text-soft);
+    }
+
+    .nav-list {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      flex: 1;
+    }
+
+    .nav-btn {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+      width: 100%;
+      padding: 10px 12px;
+      border-radius: 10px;
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-weight: 500;
+      font-size: 13.5px;
+      cursor: pointer;
+      text-align: left;
+      transition: background 0.15s ease, color 0.15s ease;
+    }
+
+    .nav-btn:hover {
+      background: var(--bg-elevated);
+      color: var(--text);
+    }
+
+    .nav-btn.active {
+      background: var(--accent-soft);
+      color: var(--accent);
+      font-weight: 600;
+    }
+
+    .nav-btn svg {
+      width: 17px;
+      height: 17px;
+      flex-shrink: 0;
+    }
+
+    .nav-count {
+      margin-left: auto;
+      font-size: 11px;
+      font-weight: 600;
+      background: var(--bg-elevated);
+      color: var(--text-muted);
+      padding: 1px 7px;
+      border-radius: 999px;
+    }
+
+    .nav-btn.active .nav-count {
+      background: rgba(156, 95, 76, 0.15);
+      color: var(--accent);
+    }
+
+    .sidebar-user {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      margin-top: 12px;
+    }
+
+    .user-card {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 8px;
+      border-radius: 10px;
+      background: var(--bg);
+      margin-bottom: 10px;
+    }
+
+    .avatar {
+      width: 34px;
+      height: 34px;
+      border-radius: 50%;
+      background: var(--accent);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      font-weight: 700;
+      font-size: 12.5px;
+      flex-shrink: 0;
+    }
+
+    .avatar-sage {
+      background: var(--sage);
+    }
+
+    .user-meta {
+      min-width: 0;
+      flex: 1;
+    }
+
+    .user-name {
+      font-weight: 600;
+      font-size: 13px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    .user-email {
+      font-size: 11px;
+      color: var(--text-soft);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+
+    /* Main Content */
+    .main {
+      display: flex;
+      flex-direction: column;
+      min-width: 0;
+    }
+
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 20px 30px;
+      background: rgba(250, 247, 242, 0.88);
+      backdrop-filter: blur(8px);
+      border-bottom: 1px solid var(--border);
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .topbar-left {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      min-width: 0;
+    }
+
+    .mobile-menu-btn {
+      display: none;
+    }
+
+    .page-title {
+      font-family: var(--font-serif);
+      font-size: 30px;
+      font-weight: 600;
+      line-height: 1.05;
+      margin: 0;
+    }
+
+    .page-subtitle {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin: 2px 0 0;
+    }
+
+    .topbar-actions {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .conn-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      padding: 6px 11px;
+      border-radius: 999px;
+      background: var(--surface);
+      border: 1px solid var(--border);
+      font-size: 12px;
+      color: var(--text-muted);
+      cursor: pointer;
+    }
+
+    .conn-dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: #bbb;
+    }
+
+    .conn-dot.online {
+      background: var(--sage);
+      box-shadow: 0 0 0 3px rgba(79, 109, 90, 0.18);
+    }
+
+    .conn-dot.offline {
+      background: var(--danger);
+      box-shadow: 0 0 0 3px rgba(169, 63, 59, 0.18);
+    }
+
+    .content {
+      padding: 26px 30px 44px;
+      max-width: 1220px;
+      width: 100%;
+    }
+
+    /* Cards & Surfaces */
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-sm);
+    }
+
+    .card-pad {
+      padding: 20px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .card-title {
+      font-family: var(--font-serif);
+      font-size: 21px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    /* KPI Grid */
+    .stats-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+      margin-bottom: 22px;
+    }
+
+    .stat-card {
+      padding: 18px 20px;
+    }
+
+    .stat-label {
+      font-size: 12px;
+      font-weight: 600;
+      color: var(--text-soft);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .stat-value {
+      font-family: var(--font-serif);
+      font-size: 38px;
+      font-weight: 600;
+      line-height: 1.05;
+      margin: 6px 0 4px;
+      color: var(--text);
+    }
+
+    .stat-note {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .overview-grid {
+      display: grid;
+      grid-template-columns: 1.35fr 1fr;
+      gap: 18px;
+    }
+
+    /* Progress / category bars */
+    .cat-row {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 12px;
+    }
+
+    .cat-row-top {
+      display: flex;
+      justify-content: space-between;
+      font-size: 12.5px;
+      text-transform: capitalize;
+    }
+
+    .bar-track {
+      height: 7px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      overflow: hidden;
+    }
+
+    .bar-fill {
+      height: 100%;
+      border-radius: 999px;
+      background: var(--accent);
+      transition: width 0.3s ease;
+    }
+
+    /* Toolbar */
+    .toolbar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 18px;
+    }
+
+    .search-box {
+      position: relative;
+      flex: 1;
+      max-width: 340px;
+      min-width: 200px;
+    }
+
+    .search-box input {
+      padding-left: 36px;
+    }
+
+    .search-box svg {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      width: 16px;
+      height: 16px;
+      color: var(--text-soft);
+      pointer-events: none;
+    }
+
+    .filter-pills {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .pill {
+      padding: 6px 12px;
+      border-radius: 999px;
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text-muted);
+      font-size: 12px;
+      font-weight: 500;
+      cursor: pointer;
+      text-transform: capitalize;
+      transition: all 0.15s ease;
+    }
+
+    .pill:hover {
+      border-color: var(--border-strong);
+      color: var(--text);
+    }
+
+    .pill.active {
+      background: var(--text);
+      border-color: var(--text);
+      color: #fff;
+    }
+
+    /* Table */
+    .table-wrap {
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      text-align: left;
+    }
+
+    th {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-soft);
+      padding: 12px 18px;
+      background: var(--bg);
+      border-bottom: 1px solid var(--border);
+      white-space: nowrap;
+    }
+
+    td {
+      padding: 14px 18px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: middle;
+      font-size: 13.5px;
+    }
+
+    tr:last-child td {
+      border-bottom: none;
+    }
+
+    tbody tr:hover {
+      background: #fdfbf8;
+    }
+
+    .cell-main {
+      display: flex;
+      align-items: center;
+      gap: 11px;
+    }
+
+    .cell-sub {
+      font-size: 12px;
+      color: var(--text-soft);
+    }
+
+    .mono-id {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 11px;
+      color: var(--text-soft);
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 2px 6px;
+      border-radius: 5px;
+      cursor: pointer;
+    }
+
+    .mono-id:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    .row-actions {
+      display: flex;
+      gap: 6px;
+      justify-content: flex-end;
+    }
+
+    /* Vendor Grid */
+    .vendor-grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .vendor-card {
+      display: flex;
+      flex-direction: column;
+      padding: 20px;
+      gap: 12px;
+    }
+
+    .vendor-card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 10px;
+    }
+
+    .vendor-name {
+      font-family: var(--font-serif);
+      font-size: 22px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.15;
+    }
+
+    .vendor-price {
+      font-size: 18px;
+      font-weight: 700;
+      color: var(--text);
+    }
+
+    .vendor-meta {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .vendor-footer {
+      margin-top: auto;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    /* Wedding Cards */
+    .wedding-list {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .wedding-card {
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+
+    .wedding-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 12px;
+    }
+
+    .wedding-title {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0;
+      line-height: 1.12;
+    }
+
+    .wedding-date {
+      font-size: 12.5px;
+      color: var(--text-muted);
+      margin-top: 4px;
+    }
+
+    .venue-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      padding: 10px 12px;
+      border-radius: 9px;
+      font-size: 12.5px;
+    }
+
+    .venue-box.assigned {
+      background: var(--sage-soft);
+      color: var(--sage);
+      border: 1px solid rgba(79, 109, 90, 0.2);
+    }
+
+    .venue-box.missing {
+      background: var(--amber-soft);
+      color: #875417;
+      border: 1px solid rgba(168, 106, 31, 0.22);
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+    }
+
+    .vendor-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--bg-elevated);
+      font-size: 12px;
+      color: var(--text);
+    }
+
+    .vendor-chip span {
+      font-size: 10.5px;
+      color: var(--text-soft);
+      text-transform: capitalize;
+    }
+
+    .planner-controls {
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .assign-row {
+      display: flex;
+      gap: 8px;
+    }
+
+    .assign-row .select {
+      padding: 7px 10px;
+      font-size: 12.5px;
+      flex: 1;
+    }
+
+    .status-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .status-btns {
+      display: flex;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    /* Empty State */
+    .empty-state {
+      text-align: center;
+      padding: 46px 24px;
+      color: var(--text-muted);
+    }
+
+    .empty-state h3 {
+      font-family: var(--font-serif);
+      font-size: 24px;
+      color: var(--text);
+      margin: 0 0 6px;
+    }
+
+    .empty-state p {
+      margin: 0 0 18px;
+      font-size: 13px;
+    }
+
+    /* Modal */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(36, 31, 28, 0.45);
+      backdrop-filter: blur(3px);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 100;
+    }
+
+    .modal {
+      background: var(--surface);
+      border-radius: var(--radius-lg);
+      width: 100%;
+      max-width: 520px;
+      box-shadow: var(--shadow-lg);
+      border: 1px solid var(--border);
+      overflow: hidden;
+      animation: popIn 0.16s ease;
+    }
+
+    @keyframes popIn {
+      from { opacity: 0; transform: scale(0.97) translateY(8px); }
+      to { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .modal-header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 18px 22px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .modal-header h2 {
+      font-family: var(--font-serif);
+      font-size: 25px;
+      font-weight: 600;
+      margin: 0;
+    }
+
+    .modal-body {
+      padding: 20px 22px 6px;
+    }
+
+    .modal-footer {
+      display: flex;
+      justify-content: flex-end;
+      gap: 10px;
+      padding: 14px 22px 20px;
+    }
+
+    /* Toast */
+    .toast-stack {
+      position: fixed;
+      right: 22px;
+      bottom: 22px;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      z-index: 200;
+      max-width: 360px;
+    }
+
+    .toast {
+      background: var(--text);
+      color: #fff;
+      padding: 12px 15px;
+      border-radius: 10px;
+      box-shadow: var(--shadow-lg);
+      font-size: 13px;
+      display: flex;
+      align-items: flex-start;
+      gap: 10px;
+      animation: slideUp 0.18s ease;
+    }
+
+    .toast.success {
+      background: #2f4d3b;
+    }
+
+    .toast.error {
+      background: #7c2724;
+    }
+
+    .toast.info {
+      background: #5c4020;
+    }
+
+    @keyframes slideUp {
+      from { opacity: 0; transform: translateY(10px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .toast-close {
+      margin-left: auto;
+      background: transparent;
+      border: none;
+      color: rgba(255, 255, 255, 0.7);
+      cursor: pointer;
+      padding: 0;
+      font-size: 15px;
+      line-height: 1;
+    }
+
+    .code-box {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      font-size: 12px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 10px 12px;
+      border-radius: 8px;
+      word-break: break-all;
+    }
+
+    .upcoming-item {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      padding: 12px 0;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .upcoming-item:last-child {
+      border-bottom: none;
+    }
+
+    /* Responsive */
+    @media (max-width: 1040px) {
+      .stats-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .vendor-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+      .overview-grid { grid-template-columns: 1fr; }
+      .wedding-list { grid-template-columns: 1fr; }
+    }
+
+    @media (max-width: 820px) {
+      .auth-shell { grid-template-columns: 1fr; }
+      .auth-brand { padding: 30px 28px; }
+      .auth-hero h1 { font-size: 32px; margin-top: 16px; }
+      .auth-panel { padding: 28px; }
+
+      .app-shell { grid-template-columns: 1fr; }
+      .sidebar {
+        position: fixed;
+        left: 0;
+        top: 0;
+        z-index: 60;
+        width: 256px;
+        transform: translateX(-100%);
+        transition: transform 0.2s ease;
+        box-shadow: var(--shadow-lg);
+      }
+      .sidebar.open { transform: translateX(0); }
+      .mobile-menu-btn { display: inline-flex; }
+      .topbar { padding: 14px 18px; }
+      .content { padding: 18px 16px 36px; }
+      .vendor-grid { grid-template-columns: 1fr; }
+      .form-row { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <!-- AUTH SCREEN -->
+  <section id="auth-screen" class="auth-screen">
+    <div class="auth-shell">
+      <div class="auth-brand">
+        <div>
+          <div class="brand-mark">
+            <div class="brand-monogram">A</div>
+            <div class="brand-title">Atelier Vow</div>
+          </div>
+          <div class="auth-hero">
+            <h1>Every detail, gracefully orchestrated.</h1>
+            <p>Manage couples, curate trusted vendors, assign venues, and confirm unforgettable celebrations from one quiet workspace.</p>
+          </div>
+        </div>
+        <div class="auth-rules">
+          <div class="auth-rule">
+            <span class="auth-rule-dot">1</span>
+            <span>Only planners can assign vendors and update wedding status.</span>
+          </div>
+          <div class="auth-rule">
+            <span class="auth-rule-dot">2</span>
+            <span>A vendor cannot be double-booked on the same wedding date.</span>
+          </div>
+          <div class="auth-rule">
+            <span class="auth-rule-dot">3</span>
+            <span>A venue vendor must be assigned before confirming a wedding.</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="auth-panel">
+        <div id="auth-cors-warning" class="alert alert-info hidden">
+          Opened directly from disk or another port. To avoid browser CORS errors without modifying the backend, run <strong>node frontend/serve.js</strong> and open <code>http://localhost:3000</code>.
+        </div>
+
+        <div class="auth-tabs">
+          <button type="button" class="auth-tab active" data-auth-tab="login">Sign In</button>
+          <button type="button" class="auth-tab" data-auth-tab="register">Create Account</button>
+        </div>
+
+        <div id="auth-alert" class="alert hidden"></div>
+
+        <!-- Login Form -->
+        <form id="login-form">
+          <div class="field">
+            <label for="login-email">Email Address</label>
+            <input id="login-email" class="input" type="email" placeholder="planner@example.com" required autocomplete="email" />
+          </div>
+          <div class="field">
+            <label for="login-password">Password</label>
+            <div class="password-wrap">
+              <input id="login-password" class="input" type="password" placeholder="Enter your password" required autocomplete="current-password" />
+              <button type="button" class="password-toggle" data-password-toggle="login-password" aria-label="Show password" title="Show password">👁</button>
+            </div>
+          </div>
+          <button type="submit" id="login-btn" class="btn btn-primary btn-block">Sign In to Workspace</button>
+        </form>
+
+        <!-- Register Form -->
+        <form id="register-form" class="hidden">
+          <div class="field">
+            <label for="reg-name">Full Name</label>
+            <input id="reg-name" class="input" type="text" placeholder="Ananya Sharma" required />
+          </div>
+          <div class="field">
+            <label for="reg-email">Email Address</label>
+            <input id="reg-email" class="input" type="email" placeholder="ananya@example.com" required autocomplete="email" />
+          </div>
+          <div class="form-row">
+            <div class="field">
+              <label for="reg-password">Password</label>
+              <div class="password-wrap">
+                <input id="reg-password" class="input" type="password" placeholder="Min. 6 characters" minlength="6" required autocomplete="new-password" />
+                <button type="button" class="password-toggle" data-password-toggle="reg-password" aria-label="Show password" title="Show password">👁</button>
+              </div>
+            </div>
+            <div class="field">
+              <label for="reg-role">Account Role</label>
+              <select id="reg-role" class="select">
+                <option value="couple">Couple</option>
+                <option value="vendor">Vendor</option>
+              </select>
+            </div>
+          </div>
+          <button type="submit" id="register-btn" class="btn btn-primary btn-block">Create Account</button>
+          <p class="auth-footnote">Planner accounts are provisioned via <code>npm run seed:planner</code>.</p>
+        </form>
+
+        <div class="auth-footnote">
+          API Target: <span id="auth-api-label"></span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- APP SHELL -->
+  <div id="app-shell" class="app-shell hidden">
+    <aside id="sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-monogram">A</div>
+        <div>
+          <div class="brand-name">Atelier Vow</div>
+          <div class="brand-sub">Wedding Planner</div>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button class="nav-btn active" data-view="overview">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="3" width="7" height="9" rx="1"/><rect x="14" y="3" width="7" height="5" rx="1"/><rect x="14" y="12" width="7" height="9" rx="1"/><rect x="3" y="16" width="7" height="5" rx="1"/></svg>
+          Overview
+        </button>
+        <button class="nav-btn" data-view="couples">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+          Couples
+          <span class="nav-count" id="nav-couples-count">0</span>
+        </button>
+        <button class="nav-btn" data-view="vendors">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="m2 7 4.41-4.41A2 2 0 0 1 7.83 2h8.34a2 2 0 0 1 1.42.59L22 7"/><path d="M4 12v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8"/><path d="M15 22v-4a2 2 0 0 0-2-2h-2a2 2 0 0 0-2 2v4"/><path d="M2 7h20"/></svg>
+          Vendors
+          <span class="nav-count" id="nav-vendors-count">0</span>
+        </button>
+        <button class="nav-btn" data-view="weddings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+          Weddings
+          <span class="nav-count" id="nav-weddings-count">0</span>
+        </button>
+        <button class="nav-btn" data-view="settings">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 1 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 1 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 1 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9c.26.604.852.997 1.51 1H21a2 2 0 1 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1Z"/></svg>
+          API &amp; Session
+        </button>
+      </nav>
+
+      <div class="sidebar-user">
+        <div class="user-card">
+          <div class="avatar" id="user-avatar">WP</div>
+          <div class="user-meta">
+            <div class="user-name" id="user-name">User</div>
+            <div class="user-email" id="user-email">email@example.com</div>
+          </div>
+        </div>
+        <div style="display:flex; align-items:center; justify-content:space-between; gap:8px; padding:0 4px;">
+          <span id="user-role-badge" class="badge badge-planner">planner</span>
+          <button type="button" id="logout-btn" class="btn btn-ghost btn-sm">Sign out</button>
+        </div>
+      </div>
+    </aside>
+
+    <div class="main">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button type="button" id="mobile-menu-btn" class="btn btn-secondary btn-sm mobile-menu-btn">Menu</button>
+          <div>
+            <h1 id="page-title" class="page-title">Overview</h1>
+            <p id="page-subtitle" class="page-subtitle">Summary of couples, vendors, and upcoming weddings</p>
+          </div>
+        </div>
+        <div class="topbar-actions">
+          <button type="button" id="conn-pill" class="conn-pill" title="Click to refresh API status">
+            <span id="conn-dot" class="conn-dot"></span>
+            <span id="conn-text">Checking API…</span>
+          </button>
+          <button type="button" id="refresh-btn" class="btn btn-secondary btn-sm">Refresh</button>
+          <button type="button" id="primary-cta" class="btn btn-primary btn-sm">+ New Wedding</button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- OVERVIEW VIEW -->
+        <section id="view-overview" class="view">
+          <div class="stats-grid">
+            <div class="card stat-card">
+              <div class="stat-label">Couples</div>
+              <div class="stat-value" id="stat-couples">0</div>
+              <div class="stat-note">Active client records</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Vendors</div>
+              <div class="stat-value" id="stat-vendors">0</div>
+              <div class="stat-note" id="stat-venues-note">0 venue partners</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">In Planning</div>
+              <div class="stat-value" id="stat-planning">0</div>
+              <div class="stat-note">Awaiting confirmation</div>
+            </div>
+            <div class="card stat-card">
+              <div class="stat-label">Confirmed</div>
+              <div class="stat-value" id="stat-confirmed">0</div>
+              <div class="stat-note">Venue locked &amp; ready</div>
+            </div>
+          </div>
+
+          <div class="overview-grid">
+            <div class="card">
+              <div class="card-header">
+                <h2 class="card-title">Upcoming Weddings</h2>
+                <button type="button" class="btn btn-ghost btn-sm" data-goto="weddings">View all</button>
+              </div>
+              <div class="card-pad" id="overview-weddings"></div>
+            </div>
+
+            <div style="display:flex; flex-direction:column; gap:18px;">
+              <div class="card">
+                <div class="card-header">
+                  <h2 class="card-title">Vendors by Category</h2>
+                  <button type="button" class="btn btn-ghost btn-sm" data-goto="vendors">Manage</button>
+                </div>
+                <div class="card-pad" id="overview-categories"></div>
+              </div>
+
+              <div class="card card-pad">
+                <h2 class="card-title" style="margin-bottom:10px;">Your Permissions</h2>
+                <p id="role-permission-note" style="margin:0; font-size:13px; color:var(--text-muted);"></p>
+              </div>
+            </div>
+          </div>
+        </section>
+
+        <!-- COUPLES VIEW -->
+        <section id="view-couples" class="view hidden">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="couples-search" class="input" placeholder="Search couples by name or email…" />
+            </div>
+            <button type="button" id="add-couple-btn" class="btn btn-primary">+ Add Couple</button>
+          </div>
+          <div class="card">
+            <div class="table-wrap" id="couples-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- VENDORS VIEW -->
+        <section id="view-vendors" class="view hidden">
+          <div class="toolbar">
+            <div class="search-box">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+              <input id="vendors-search" class="input" placeholder="Search vendors by name or email…" />
+            </div>
+            <button type="button" id="add-vendor-btn" class="btn btn-primary">+ Add Vendor</button>
+          </div>
+          <div class="filter-pills" id="vendor-category-filters" style="margin-bottom:16px;"></div>
+          <div id="vendors-grid-wrap"></div>
+        </section>
+
+        <!-- WEDDINGS VIEW -->
+        <section id="view-weddings" class="view hidden">
+          <div class="toolbar">
+            <div class="filter-pills" id="wedding-status-filters">
+              <button class="pill active" data-status-filter="all">All</button>
+              <button class="pill" data-status-filter="planning">Planning</button>
+              <button class="pill" data-status-filter="confirmed">Confirmed</button>
+              <button class="pill" data-status-filter="cancelled">Cancelled</button>
+            </div>
+            <button type="button" id="add-wedding-btn" class="btn btn-primary">+ Create Wedding</button>
+          </div>
+          <div id="weddings-list-wrap"></div>
+        </section>
+
+        <!-- SETTINGS / API VIEW -->
+        <section id="view-settings" class="view hidden">
+          <div class="overview-grid">
+            <div class="card card-pad">
+              <h2 class="card-title" style="margin-bottom:8px;">Backend Connection</h2>
+              <p style="font-size:13px; color:var(--text-muted); margin-top:0;">
+                Configure where this UI sends API requests. When served via <code>node frontend/serve.js</code>, it uses the same-origin proxy (<code>/api</code>) automatically to avoid CORS errors without changing any backend code.
+              </p>
+              <div class="field">
+                <label for="api-base-input">API Base URL (leave empty for same-origin proxy)</label>
+                <input id="api-base-input" class="input" placeholder="http://localhost:5000" />
+              </div>
+              <div style="display:flex; gap:8px; flex-wrap:wrap;">
+                <button type="button" id="save-api-base-btn" class="btn btn-primary btn-sm">Save &amp; Ping</button>
+                <button type="button" id="reset-api-base-btn" class="btn btn-secondary btn-sm">Reset Default</button>
+              </div>
+              <div id="ping-result" class="alert hidden" style="margin-top:14px;"></div>
+            </div>
+
+            <div class="card card-pad">
+              <h2 class="card-title" style="margin-bottom:8px;">Active Session &amp; JWT</h2>
+              <div class="field">
+                <label>Signed-in User</label>
+                <div class="code-box" id="session-user-box"></div>
+              </div>
+              <div class="field">
+                <label>Bearer Token (for Postman testing)</label>
+                <div class="code-box" id="session-token-box" style="max-height:92px; overflow:auto;"></div>
+              </div>
+              <button type="button" id="copy-token-btn" class="btn btn-secondary btn-sm">Copy Bearer Token</button>
+            </div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- MODAL CONTAINER -->
+  <div id="modal-backdrop" class="modal-backdrop hidden">
+    <div class="modal" role="dialog" aria-modal="true">
+      <div class="modal-header">
+        <h2 id="modal-title">Modal</h2>
+        <button type="button" id="modal-close-btn" class="btn btn-ghost btn-sm" aria-label="Close">✕</button>
+      </div>
+      <form id="modal-form">
+        <div class="modal-body" id="modal-body"></div>
+        <div class="modal-footer">
+          <button type="button" id="modal-cancel-btn" class="btn btn-secondary">Cancel</button>
+          <button type="submit" id="modal-submit-btn" class="btn btn-primary">Save</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- TOASTS -->
+  <div id="toast-stack" class="toast-stack"></div>
+
+  <script>
+    (() => {
+      const CATEGORIES = ["venue", "catering", "photography", "decoration", "music", "makeup", "other"];
+      const STORAGE_TOKEN_KEY = "wp_jwt_token";
+      const STORAGE_USER_KEY = "wp_user";
+      const STORAGE_API_KEY = "wp_api_base";
+
+      const isProxiedOrigin =
+        window.location.protocol.startsWith("http") &&
+        (window.location.port === "3000" || window.location.hostname !== "localhost");
+
+      const defaultApiBase = isProxiedOrigin ? "" : "http://localhost:5000";
+
+      const state = {
+        apiBase: localStorage.getItem(STORAGE_API_KEY) ?? defaultApiBase,
+        token: localStorage.getItem(STORAGE_TOKEN_KEY) || "",
+        user: safeJsonParse(localStorage.getItem(STORAGE_USER_KEY)),
+        view: "overview",
+        couples: [],
+        vendors: [],
+        weddings: [],
+        vendorCategoryFilter: "all",
+        weddingStatusFilter: "all",
+        couplesSearch: "",
+        vendorsSearch: "",
+        modalSubmitHandler: null
+      };
+
+      const el = (id) => document.getElementById(id);
+
+      function safeJsonParse(raw) {
+        if (!raw) return null;
+        try { return JSON.parse(raw); } catch { return null; }
+      }
+
+      function escapeHtml(value) {
+        return String(value ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&#39;");
+      }
+
+      function getInitials(name) {
+        const parts = String(name || "?").trim().split(/\s+/).filter(Boolean);
+        if (parts.length === 0) return "?";
+        if (parts.length === 1) return parts[0].slice(0, 2).toUpperCase();
+        return (parts[0][0] + parts[parts.length - 1][0]).toUpperCase();
+      }
+
+      function formatDate(dateStr) {
+        if (!dateStr) return "—";
+        const d = new Date(dateStr);
+        if (Number.isNaN(d.getTime())) return String(dateStr);
+        return d.toLocaleDateString("en-IN", { day: "numeric", month: "short", year: "numeric" });
+      }
+
+      function toDateInputValue(dateStr) {
+        if (!dateStr) return "";
+        const d = new Date(dateStr);
+        if (Number.isNaN(d.getTime())) return "";
+        return d.toISOString().slice(0, 10);
+      }
+
+      function formatCurrency(amount) {
+        const num = Number(amount) || 0;
+        return new Intl.NumberFormat("en-IN", {
+          style: "currency",
+          currency: "INR",
+          maximumFractionDigits: 0
+        }).format(num);
+      }
+
+      function daysUntil(dateStr) {
+        const d = new Date(dateStr);
+        if (Number.isNaN(d.getTime())) return null;
+        const today = new Date();
+        today.setHours(0, 0, 0, 0);
+        d.setHours(0, 0, 0, 0);
+        return Math.round((d - today) / 86400000);
+      }
+
+      function shortId(id) {
+        const s = String(id || "");
+        return s.length > 8 ? `…${s.slice(-6)}` : s;
+      }
+
+      function buildUrl(path) {
+        const base = (state.apiBase || "").replace(/\/+$/, "");
+        return `${base}${path}`;
+      }
+
+      function showToast(message, type = "info") {
+        const stack = el("toast-stack");
+        const node = document.createElement("div");
+        node.className = `toast ${type}`;
+        node.innerHTML = `
+          <span>${escapeHtml(message)}</span>
+          <button type="button" class="toast-close" aria-label="Dismiss">×</button>
+        `;
+        node.querySelector(".toast-close").addEventListener("click", () => node.remove());
+        stack.appendChild(node);
+        setTimeout(() => {
+          if (node.parentNode) node.remove();
+        }, 4200);
+      }
+
+      function setAuthAlert(message, type = "error") {
+        const box = el("auth-alert");
+        if (!message) {
+          box.classList.add("hidden");
+          box.textContent = "";
+          return;
+        }
+        box.className = `alert alert-${type}`;
+        box.textContent = message;
+      }
+
+      async function apiRequest(path, options = {}) {
+        const headers = {
+          "Content-Type": "application/json",
+          ...(options.headers || {})
+        };
+        if (state.token && !options.skipAuth) {
+          headers.Authorization = `Bearer ${state.token}`;
+        }
+
+        let response;
+        try {
+          response = await fetch(buildUrl(path), {
+            ...options,
+            headers
+          });
+        } catch (networkErr) {
+          const hint = !isProxiedOrigin
+            ? " Check that server.js is running and open this UI via node frontend/serve.js (http://localhost:3000) to avoid CORS blocks."
+            : " Make sure the backend server (node server.js) is running on port 5000.";
+          throw new Error(`Network error reaching API.${hint}`);
+        }
+
+        const contentType = response.headers.get("content-type") || "";
+        const data = contentType.includes("application/json")
+          ? await response.json().catch(() => ({}))
+          : { message: await response.text() };
+
+        if (!response.ok) {
+          const err = new Error(data.message || `Request failed (${response.status})`);
+          err.status = response.status;
+          if (response.status === 401 && !options.skipAuth && state.token) {
+            clearSession();
+            showAuthView("Your session expired or token is invalid. Please sign in again.");
+          }
+          throw err;
+        }
+
+        return data;
+      }
+
+      async function checkHealth() {
+        const dot = el("conn-dot");
+        const text = el("conn-text");
+        const pingPath = state.apiBase ? "/" : "/health";
+        try {
+          const data = await apiRequest(pingPath, { skipAuth: true });
+          dot.className = "conn-dot online";
+          text.textContent = "API Online";
+          return data;
+        } catch (err) {
+          dot.className = "conn-dot offline";
+          text.textContent = "API Offline";
+          return null;
+        }
+      }
+
+      function saveSession(token, user) {
+        state.token = token;
+        state.user = user;
+        localStorage.setItem(STORAGE_TOKEN_KEY, token);
+        localStorage.setItem(STORAGE_USER_KEY, JSON.stringify(user));
+      }
+
+      function clearSession() {
+        state.token = "";
+        state.user = null;
+        localStorage.removeItem(STORAGE_TOKEN_KEY);
+        localStorage.removeItem(STORAGE_USER_KEY);
+      }
+
+      function showAuthView(alertMsg = "") {
+        el("auth-screen").classList.remove("hidden");
+        el("app-shell").classList.add("hidden");
+        el("auth-api-label").textContent = state.apiBase || `${window.location.origin}/api (proxied)`;
+        if (!isProxiedOrigin && window.location.protocol === "file:") {
+          el("auth-cors-warning").classList.remove("hidden");
+        } else {
+          el("auth-cors-warning").classList.add("hidden");
+        }
+        setAuthAlert(alertMsg, alertMsg ? "error" : "");
+      }
+
+      function showAppView() {
+        el("auth-screen").classList.add("hidden");
+        el("app-shell").classList.remove("hidden");
+        renderUserProfile();
+        const role = state.user?.role || "couple";
+        el("add-couple-btn").classList.toggle("hidden", role === "vendor");
+        el("add-vendor-btn").classList.toggle("hidden", role !== "planner");
+        el("add-wedding-btn").classList.toggle("hidden", role === "vendor");
+        el("add-couple-btn").textContent =
+          role === "couple" ? "+ My Couple Details" : "+ Add Couple";
+        setView(state.view);
+        loadAllData();
+      }
+
+      function showRegistrationConfirmedView() {
+        const user = state.user || {};
+        openModal({
+          title: "Registration Confirmed",
+          submitText: "Go to My Wedding",
+          bodyHtml: `
+            <div class="alert alert-success">
+              <strong>Account confirmed successfully.</strong><br />
+              Your account is saved and you are now signed in.
+            </div>
+            <div class="field">
+              <label>Account Name</label>
+              <input class="input" value="${escapeHtml(user.name || "")}" readonly />
+            </div>
+            <div class="field">
+              <label>Email Address</label>
+              <input class="input" value="${escapeHtml(user.email || "")}" readonly />
+            </div>
+            <div class="field">
+              <label>Account Role</label>
+              <input class="input" value="${escapeHtml((user.role || "couple").toUpperCase())}" readonly />
+            </div>
+          `,
+          onSubmit: async () => {
+            closeModal();
+            if (state.user?.role === "couple") {
+              setView("weddings");
+              openWeddingModal();
+            }
+          }
+        });
+      }
+
+      function renderUserProfile() {
+        const user = state.user || {};
+        el("user-name").textContent = user.name || "User";
+        el("user-email").textContent = user.email || "";
+        el("user-avatar").textContent = getInitials(user.name);
+        const role = user.role || "couple";
+        const badge = el("user-role-badge");
+        badge.textContent = role;
+        badge.className = `badge badge-${role}`;
+        el("user-avatar").className = role === "couple" ? "avatar avatar-sage" : "avatar";
+
+        el("role-permission-note").textContent =
+          role === "planner"
+            ? "You are signed in as a Planner. You have full access to manage couples, vendors, weddings, assign vendors, and confirm or cancel weddings."
+            : `You are signed in as a ${role}. You can view and manage couples, vendors, and weddings, while vendor assignment and wedding status updates are restricted to Planner accounts (API returns 403).`;
+
+        el("session-user-box").textContent = JSON.stringify(user, null, 2);
+        el("session-token-box").textContent = state.token || "";
+        el("api-base-input").value = state.apiBase;
+      }
+
+      const VIEW_META = {
+        overview: {
+          title: "Overview",
+          subtitle: "Snapshot of couples, vendors, and upcoming weddings",
+          cta: "+ New Wedding",
+          ctaAction: () => openWeddingModal()
+        },
+        couples: {
+          title: "Couples",
+          subtitle: "Create, update, and browse couple profiles",
+          cta: "+ Add Couple",
+          ctaAction: () => openCoupleModal()
+        },
+        vendors: {
+          title: "Vendors",
+          subtitle: "Curated venue, catering, decor, and event partners",
+          cta: "+ Add Vendor",
+          ctaAction: () => openVendorModal()
+        },
+        weddings: {
+          title: "Weddings",
+          subtitle: "Track status, assign vendors, and lock venues",
+          cta: "+ Create Wedding",
+          ctaAction: () => openWeddingModal()
+        },
+        settings: {
+          title: "API & Session",
+          subtitle: "Backend proxy configuration and JWT diagnostics",
+          cta: "Ping API",
+          ctaAction: () => runSettingsPing()
+        }
+      };
+
+      function setView(view) {
+        if (!VIEW_META[view]) view = "overview";
+        state.view = view;
+        document.querySelectorAll(".view").forEach((s) => s.classList.add("hidden"));
+        el(`view-${view}`).classList.remove("hidden");
+
+        document.querySelectorAll(".nav-btn").forEach((btn) => {
+          btn.classList.toggle("active", btn.dataset.view === view);
+        });
+
+        const meta = VIEW_META[view];
+        el("page-title").textContent = meta.title;
+        el("page-subtitle").textContent = meta.subtitle;
+        el("primary-cta").textContent = meta.cta;
+        el("primary-cta").disabled =
+          state.user?.role === "vendor" ||
+          (view === "vendors" && state.user?.role !== "planner");
+        el("primary-cta").title =
+          el("primary-cta").disabled
+            ? "Only planners can manage vendors"
+            : "";
+        el("sidebar").classList.remove("open");
+      }
+
+      async function loadAllData() {
+        checkHealth();
+        try {
+          const [couples, vendors, weddings] = await Promise.all([
+            apiRequest("/api/couples"),
+            apiRequest("/api/vendors"),
+            apiRequest("/api/weddings")
+          ]);
+          state.couples = Array.isArray(couples) ? couples : [];
+          state.vendors = Array.isArray(vendors) ? vendors : [];
+          state.weddings = Array.isArray(weddings) ? weddings : [];
+          renderAll();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }
+
+      function renderAll() {
+        el("nav-couples-count").textContent = state.couples.length;
+        el("nav-vendors-count").textContent = state.vendors.length;
+        el("nav-weddings-count").textContent = state.weddings.length;
+        renderOverview();
+        renderCouples();
+        renderVendors();
+        renderWeddings();
+      }
+
+      function renderOverview() {
+        const venueCount = state.vendors.filter((v) => v.category === "venue").length;
+        const planningCount = state.weddings.filter((w) => w.status === "planning").length;
+        const confirmedCount = state.weddings.filter((w) => w.status === "confirmed").length;
+
+        el("stat-couples").textContent = state.couples.length;
+        el("stat-vendors").textContent = state.vendors.length;
+        el("stat-venues-note").textContent = `${venueCount} venue ${venueCount === 1 ? "partner" : "partners"}`;
+        el("stat-planning").textContent = planningCount;
+        el("stat-confirmed").textContent = confirmedCount;
+
+        // Upcoming weddings
+        const upcomingWrap = el("overview-weddings");
+        const sorted = [...state.weddings].sort(
+          (a, b) => new Date(a.weddingDate) - new Date(b.weddingDate)
+        );
+        if (sorted.length === 0) {
+          upcomingWrap.innerHTML = `
+            <div class="empty-state" style="padding:26px 12px;">
+              <h3>No weddings scheduled yet</h3>
+              <p>Add a couple first, then create their wedding to start assigning vendors.</p>
+              <button type="button" class="btn btn-primary btn-sm" id="ov-create-wedding">+ Create Wedding</button>
+            </div>`;
+          el("ov-create-wedding")?.addEventListener("click", () => openWeddingModal());
+        } else {
+          upcomingWrap.innerHTML = sorted
+            .slice(0, 5)
+            .map((w) => {
+              const coupleName = w.couple?.names || "Unnamed Couple";
+              const venueName = w.venueVendor?.name || "No venue assigned";
+              return `
+                <div class="upcoming-item">
+                  <div>
+                    <div style="font-weight:600; font-size:14px;">${escapeHtml(coupleName)}</div>
+                    <div class="cell-sub">${escapeHtml(formatDate(w.weddingDate))} · ${escapeHtml(venueName)}</div>
+                  </div>
+                  <span class="badge badge-${escapeHtml(w.status)}">${escapeHtml(w.status)}</span>
+                </div>`;
+            })
+            .join("");
+        }
+
+        // Category breakdown
+        const catWrap = el("overview-categories");
+        const total = state.vendors.length || 1;
+        const counts = CATEGORIES.map((cat) => ({
+          cat,
+          count: state.vendors.filter((v) => v.category === cat).length
+        })).filter((c) => c.count > 0);
+
+        if (counts.length === 0) {
+          catWrap.innerHTML = `<p style="margin:0; font-size:13px; color:var(--text-muted);">No vendors added yet. Add a venue vendor first to unlock wedding confirmation.</p>`;
+        } else {
+          catWrap.innerHTML = counts
+            .map(
+              (item) => `
+              <div class="cat-row">
+                <div class="cat-row-top">
+                  <span>${escapeHtml(item.cat)}</span>
+                  <strong>${item.count}</strong>
+                </div>
+                <div class="bar-track">
+                  <div class="bar-fill" style="width:${Math.round((item.count / total) * 100)}%"></div>
+                </div>
+              </div>`
+            )
+            .join("");
+        }
+      }
+
+      function renderCouples() {
+        const wrap = el("couples-table-wrap");
+        const q = state.couplesSearch.trim().toLowerCase();
+        const visibleCouples =
+          state.user?.role === "couple"
+            ? state.couples.filter((c) => {
+                const userEmail = String(state.user?.email || "").toLowerCase();
+                return (
+                  String(c.email || "").toLowerCase() === userEmail ||
+                  String(c.createdBy?.email || "").toLowerCase() === userEmail
+                );
+              })
+            : state.couples;
+        const filtered = visibleCouples.filter(
+          (c) =>
+            !q ||
+            (c.names || "").toLowerCase().includes(q) ||
+            (c.email || "").toLowerCase().includes(q) ||
+            (c.notes || "").toLowerCase().includes(q)
+        );
+
+        if (filtered.length === 0) {
+          wrap.innerHTML = `
+            <div class="empty-state">
+              <h3>${state.couples.length === 0 ? "No couples yet" : "No matching couples"}</h3>
+              <p>${state.couples.length === 0 ? "Add your first couple to begin planning their celebration." : "Try clearing your search filter."}</p>
+              ${state.couples.length === 0 ? `<button type="button" class="btn btn-primary btn-sm" id="empty-add-couple">+ Add Couple</button>` : ""}
+            </div>`;
+          el("empty-add-couple")?.addEventListener("click", () => openCoupleModal());
+          return;
+        }
+
+        wrap.innerHTML = `
+          <table>
+            <thead>
+              <tr>
+                <th>Couple</th>
+                <th>Wedding Date</th>
+                <th>Notes</th>
+                <th>ID</th>
+                <th style="text-align:right;">Actions</th>
+              </tr>
+            </thead>
+            <tbody>
+              ${filtered
+                .map(
+                  (c) => `
+                <tr>
+                  <td>
+                    <div class="cell-main">
+                      <div class="avatar avatar-sage" style="width:32px; height:32px; font-size:11.5px;">${escapeHtml(getInitials(c.names))}</div>
+                      <div>
+                        <div style="font-weight:600;">${escapeHtml(c.names)}</div>
+                        <div class="cell-sub">${escapeHtml(c.email)}</div>
+                      </div>
+                    </div>
+                  </td>
+                  <td>${escapeHtml(formatDate(c.weddingDate))}</td>
+                  <td style="max-width:260px; color:var(--text-muted);">${escapeHtml(c.notes || "—")}</td>
+                  <td><button type="button" class="mono-id" data-copy-id="${escapeHtml(c._id)}" title="Click to copy ID">${escapeHtml(shortId(c._id))}</button></td>
+                  <td>
+                    <div class="row-actions">
+                      <button type="button" class="btn btn-secondary btn-sm" data-edit-couple="${escapeHtml(c._id)}">Edit</button>
+                      <button type="button" class="btn btn-danger btn-sm" data-del-couple="${escapeHtml(c._id)}">Delete</button>
+                    </div>
+                  </td>
+                </tr>`
+                )
+                .join("")}
+            </tbody>
+          </table>`;
+
+        wrap.querySelectorAll("[data-copy-id]").forEach((btn) => {
+          btn.addEventListener("click", () => copyText(btn.dataset.copyId, "Couple ID copied"));
+        });
+        wrap.querySelectorAll("[data-edit-couple]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const c = state.couples.find((x) => x._id === btn.dataset.editCouple);
+            if (c) openCoupleModal(c);
+          });
+        });
+        wrap.querySelectorAll("[data-del-couple]").forEach((btn) => {
+          btn.addEventListener("click", () => deleteCouple(btn.dataset.delCouple));
+        });
+      }
+
+      function renderVendors() {
+        const filterWrap = el("vendor-category-filters");
+        filterWrap.innerHTML = ["all", ...CATEGORIES]
+          .map(
+            (cat) =>
+              `<button type="button" class="pill ${state.vendorCategoryFilter === cat ? "active" : ""}" data-cat-filter="${escapeHtml(cat)}">${escapeHtml(cat)}</button>`
+          )
+          .join("");
+        filterWrap.querySelectorAll("[data-cat-filter]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            state.vendorCategoryFilter = btn.dataset.catFilter;
+            renderVendors();
+          });
+        });
+
+        const wrap = el("vendors-grid-wrap");
+        const q = state.vendorsSearch.trim().toLowerCase();
+        const isPlanner = state.user?.role === "planner";
+        const filtered = state.vendors.filter((v) => {
+          const matchesCat = state.vendorCategoryFilter === "all" || v.category === state.vendorCategoryFilter;
+          const matchesQ =
+            !q ||
+            (v.name || "").toLowerCase().includes(q) ||
+            (v.email || "").toLowerCase().includes(q) ||
+            (v.category || "").toLowerCase().includes(q);
+          return matchesCat && matchesQ;
+        });
+
+        if (filtered.length === 0) {
+          wrap.innerHTML = `
+            <div class="card empty-state">
+              <h3>${state.vendors.length === 0 ? "No vendors yet" : "No matching vendors"}</h3>
+              <p>${state.vendors.length === 0 ? "Add venues, caterers, photographers, and decorators to build your network." : "Try adjusting your category filter or search term."}</p>
+              ${state.vendors.length === 0 && isPlanner ? `<button type="button" class="btn btn-primary btn-sm" id="empty-add-vendor">+ Add Vendor</button>` : ""}
+            </div>`;
+          el("empty-add-vendor")?.addEventListener("click", () => openVendorModal());
+          return;
+        }
+
+        wrap.innerHTML = `
+          <div class="vendor-grid">
+            ${filtered
+              .map(
+                (v) => `
+              <article class="card vendor-card">
+                <div class="vendor-card-top">
+                  <div>
+                    <span class="badge ${v.category === "venue" ? "badge-planner" : "badge-neutral"}" style="margin-bottom:8px;">${escapeHtml(v.category)}</span>
+                    <h3 class="vendor-name">${escapeHtml(v.name)}</h3>
+                  </div>
+                  <div class="vendor-price">${escapeHtml(formatCurrency(v.price))}</div>
+                </div>
+                <div class="vendor-meta">
+                  <span>${escapeHtml(v.email)}</span>
+                  <span>${escapeHtml(v.phone || "No phone provided")}</span>
+                </div>
+                <div class="vendor-footer">
+                  <button type="button" class="mono-id" data-copy-id="${escapeHtml(v._id)}" title="Click to copy ID">${escapeHtml(shortId(v._id))}</button>
+                  ${isPlanner ? `<div class="row-actions">
+                    <button type="button" class="btn btn-secondary btn-sm" data-edit-vendor="${escapeHtml(v._id)}">Edit</button>
+                    <button type="button" class="btn btn-danger btn-sm" data-del-vendor="${escapeHtml(v._id)}">Delete</button>
+                  </div>` : `<span class="badge badge-neutral">View only</span>`}
+                </div>
+              </article>`
+              )
+              .join("")}
+          </div>`;
+
+        wrap.querySelectorAll("[data-copy-id]").forEach((btn) => {
+          btn.addEventListener("click", () => copyText(btn.dataset.copyId, "Vendor ID copied"));
+        });
+        wrap.querySelectorAll("[data-edit-vendor]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const v = state.vendors.find((x) => x._id === btn.dataset.editVendor);
+            if (v) openVendorModal(v);
+          });
+        });
+        wrap.querySelectorAll("[data-del-vendor]").forEach((btn) => {
+          btn.addEventListener("click", () => deleteVendor(btn.dataset.delVendor));
+        });
+      }
+
+      function renderWeddings() {
+        const wrap = el("weddings-list-wrap");
+        const isPlanner = state.user?.role === "planner";
+        const userEmail = String(state.user?.email || "").toLowerCase();
+        const visibleWeddings =
+          state.user?.role === "couple"
+            ? state.weddings.filter((w) =>
+                String(w.couple?.email || "").toLowerCase() === userEmail ||
+                String(w.couple?.createdBy?.email || "").toLowerCase() === userEmail
+              )
+            : state.weddings;
+
+        const filtered = visibleWeddings.filter(
+          (w) => state.weddingStatusFilter === "all" || w.status === state.weddingStatusFilter
+        );
+
+        if (filtered.length === 0) {
+          wrap.innerHTML = `
+            <div class="card empty-state">
+              <h3>${visibleWeddings.length === 0 ? "No weddings created yet" : "No weddings with this status"}</h3>
+              <p>${visibleWeddings.length === 0
+                ? (state.user?.role === "couple"
+                  ? "Create your couple details and wedding. The planner will assign vendors and confirm it."
+                  : "Create a wedding linked to a couple to assign vendors and manage confirmations.")
+                : "Switch status filter to view other weddings."}</p>
+              ${visibleWeddings.length === 0 && state.user?.role !== "vendor" ? `<button type="button" class="btn btn-primary btn-sm" id="empty-add-wedding">+ Create Wedding</button>` : ""}
+            </div>`;
+          el("empty-add-wedding")?.addEventListener("click", () => openWeddingModal());
+          return;
+        }
+
+        const vendorOptionsHtml = state.vendors
+          .map(
+            (v) =>
+              `<option value="${escapeHtml(v._id)}">${escapeHtml(v.name)} (${escapeHtml(v.category)})</option>`
+          )
+          .join("");
+
+        wrap.innerHTML = `
+          <div class="wedding-list">
+            ${filtered
+              .map((w) => {
+                const coupleName = w.couple?.names || "Unknown Couple";
+                const diff = daysUntil(w.weddingDate);
+                const countdown =
+                  diff === null ? "" : diff > 0 ? ` · in ${diff} day${diff === 1 ? "" : "s"}` : diff === 0 ? " · Today" : ` · ${Math.abs(diff)} day${Math.abs(diff) === 1 ? "" : "s"} ago`;
+                const venue = w.venueVendor;
+                const assigned = Array.isArray(w.assignedVendors) ? w.assignedVendors : [];
+
+                return `
+                  <article class="card wedding-card" data-wedding-card="${escapeHtml(w._id)}">
+                    <div class="wedding-head">
+                      <div>
+                        <h3 class="wedding-title">${escapeHtml(coupleName)}</h3>
+                        <div class="wedding-date">${escapeHtml(formatDate(w.weddingDate))}${escapeHtml(countdown)}</div>
+                      </div>
+                      <span class="badge badge-${escapeHtml(w.status)}">${escapeHtml(w.status)}</span>
+                    </div>
+
+                    <div class="venue-box ${venue ? "assigned" : "missing"}">
+                      <strong>${venue ? "Venue Locked:" : "Venue Needed:"}</strong>
+                      <span>${venue ? escapeHtml(venue.name) : "Assign a venue vendor before confirming."}</span>
+                    </div>
+
+                    <div>
+                      <div style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-soft); margin-bottom:7px;">
+                        Assigned Vendors (${assigned.length})
+                      </div>
+                      ${
+                        assigned.length === 0
+                          ? `<div style="font-size:12.5px; color:var(--text-muted);">None assigned yet.</div>`
+                          : `<div class="chips-wrap">${assigned
+                              .map(
+                                (v) =>
+                                  `<span class="vendor-chip">${escapeHtml(v.name || shortId(v._id || v))} <span>${escapeHtml(v.category || "")}</span></span>`
+                              )
+                              .join("")}</div>`
+                      }
+                    </div>
+
+                    ${isPlanner ? `<div class="planner-controls">
+                      <div style="display:flex; align-items:center; justify-content:space-between; gap:8px;">
+                        <span style="font-size:11.5px; font-weight:700; text-transform:uppercase; letter-spacing:0.05em; color:var(--text-soft);">
+                          Planner Actions
+                        </span>
+                      </div>
+
+                      <div class="assign-row">
+                        <select class="select" data-assign-select="${escapeHtml(w._id)}">
+                          <option value="">Select vendor to assign…</option>
+                          ${vendorOptionsHtml}
+                        </select>
+                        <button type="button" class="btn btn-secondary btn-sm" data-assign-btn="${escapeHtml(w._id)}">Assign</button>
+                      </div>
+
+                      <div class="status-row">
+                        <button type="button" class="mono-id" data-copy-id="${escapeHtml(w._id)}" title="Click to copy Wedding ID">${escapeHtml(shortId(w._id))}</button>
+                        <div class="status-btns">
+                          <button type="button" class="btn btn-sage btn-sm" data-status-btn="${escapeHtml(w._id)}" data-new-status="confirmed" ${w.status === "confirmed" ? "disabled" : ""}>Confirm</button>
+                          <button type="button" class="btn btn-secondary btn-sm" data-status-btn="${escapeHtml(w._id)}" data-new-status="planning" ${w.status === "planning" ? "disabled" : ""}>Planning</button>
+                          <button type="button" class="btn btn-danger btn-sm" data-status-btn="${escapeHtml(w._id)}" data-new-status="cancelled" ${w.status === "cancelled" ? "disabled" : ""}>Cancel</button>
+                        </div>
+                      </div>
+                    </div>` : ""}
+                  </article>`;
+              })
+              .join("")}
+          </div>`;
+
+        wrap.querySelectorAll("[data-copy-id]").forEach((btn) => {
+          btn.addEventListener("click", () => copyText(btn.dataset.copyId, "Wedding ID copied"));
+        });
+        wrap.querySelectorAll("[data-assign-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const weddingId = btn.dataset.assignBtn;
+            const select = wrap.querySelector(`[data-assign-select="${weddingId}"]`);
+            assignVendorToWedding(weddingId, select?.value || "");
+          });
+        });
+        wrap.querySelectorAll("[data-status-btn]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            updateWeddingStatus(btn.dataset.statusBtn, btn.dataset.newStatus);
+          });
+        });
+      }
+
+      // Modal Helpers
+      function openModal({ title, bodyHtml, submitText = "Save", onSubmit }) {
+        el("modal-title").textContent = title;
+        el("modal-body").innerHTML = bodyHtml;
+        el("modal-submit-btn").textContent = submitText;
+        state.modalSubmitHandler = onSubmit;
+        el("modal-backdrop").classList.remove("hidden");
+        const firstInput = el("modal-body").querySelector("input, select, textarea");
+        if (firstInput) setTimeout(() => firstInput.focus(), 40);
+      }
+
+      function closeModal() {
+        el("modal-backdrop").classList.add("hidden");
+        el("modal-body").innerHTML = "";
+        state.modalSubmitHandler = null;
+      }
+
+      // Couple CRUD
+      function openCoupleModal(couple = null, openWeddingAfterSave = false) {
+        const isEdit = Boolean(couple);
+        const isCoupleUser = state.user?.role === "couple";
+        const namesValue = couple?.names || (isCoupleUser ? state.user?.name || "" : "");
+        const emailValue = couple?.email || (isCoupleUser ? state.user?.email || "" : "");
+        openModal({
+          title: isEdit ? "Edit Couple" : (isCoupleUser ? "My Couple Details" : "Add Couple"),
+          submitText: isEdit ? "Update Couple" : "Create Couple",
+          bodyHtml: `
+            <div class="field">
+              <label for="m-couple-names">Couple Names *</label>
+              <input id="m-couple-names" class="input" required placeholder="Ananya and Arjun" value="${escapeHtml(namesValue)}" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="m-couple-email">Email *</label>
+                <input id="m-couple-email" class="input" type="email" required placeholder="couple@example.com" value="${escapeHtml(emailValue)}" ${isCoupleUser ? "readonly" : ""} />
+              </div>
+              <div class="field">
+                <label for="m-couple-date">Wedding Date *</label>
+                <input id="m-couple-date" class="input" type="date" required value="${escapeHtml(toDateInputValue(couple?.weddingDate))}" />
+              </div>
+            </div>
+            <div class="field">
+              <label for="m-couple-notes">Notes</label>
+              <textarea id="m-couple-notes" class="textarea" placeholder="Outdoor wedding, pastel floral theme…">${escapeHtml(couple?.notes || "")}</textarea>
+            </div>
+          `,
+          onSubmit: async () => {
+            const payload = {
+              names: el("m-couple-names").value.trim(),
+              email: el("m-couple-email").value.trim(),
+              weddingDate: el("m-couple-date").value,
+              notes: el("m-couple-notes").value.trim()
+            };
+            if (isEdit) {
+              await apiRequest(`/api/couples/${couple._id}`, {
+                method: "PUT",
+                body: JSON.stringify(payload)
+              });
+              showToast("Couple updated successfully.", "success");
+            } else {
+              await apiRequest("/api/couples", {
+                method: "POST",
+                body: JSON.stringify(payload)
+              });
+              showToast("Couple added successfully.", "success");
+            }
+            closeModal();
+            await loadAllData();
+            if (openWeddingAfterSave) openWeddingModal();
+          }
+        });
+      }
+
+      async function deleteCouple(id) {
+        const couple = state.couples.find((c) => c._id === id);
+        if (!window.confirm(`Delete couple "${couple?.names || "this record"}"?`)) return;
+        try {
+          await apiRequest(`/api/couples/${id}`, { method: "DELETE" });
+          showToast("Couple deleted successfully.", "success");
+          await loadAllData();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }
+
+      // Vendor CRUD
+      function openVendorModal(vendor = null) {
+        if (state.user?.role !== "planner") {
+          showToast("Only the planner can add or edit vendors.", "error");
+          return;
+        }
+        const isEdit = Boolean(vendor);
+        openModal({
+          title: isEdit ? "Edit Vendor" : "Add Vendor",
+          submitText: isEdit ? "Update Vendor" : "Create Vendor",
+          bodyHtml: `
+            <div class="field">
+              <label for="m-vendor-name">Vendor Name *</label>
+              <input id="m-vendor-name" class="input" required placeholder="Grand Garden Hall" value="${escapeHtml(vendor?.name || "")}" />
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="m-vendor-category">Category *</label>
+                <select id="m-vendor-category" class="select" required>
+                  ${CATEGORIES.map(
+                    (cat) =>
+                      `<option value="${escapeHtml(cat)}" ${vendor?.category === cat ? "selected" : ""}>${escapeHtml(cat)}</option>`
+                  ).join("")}
+                </select>
+              </div>
+              <div class="field">
+                <label for="m-vendor-price">Price (INR)</label>
+                <input id="m-vendor-price" class="input" type="number" min="0" step="1" placeholder="150000" value="${escapeHtml(vendor?.price ?? 0)}" />
+              </div>
+            </div>
+            <div class="form-row">
+              <div class="field">
+                <label for="m-vendor-email">Email *</label>
+                <input id="m-vendor-email" class="input" type="email" required placeholder="venue@example.com" value="${escapeHtml(vendor?.email || "")}" />
+              </div>
+              <div class="field">
+                <label for="m-vendor-phone">Phone</label>
+                <input id="m-vendor-phone" class="input" placeholder="9876543210" value="${escapeHtml(vendor?.phone || "")}" />
+              </div>
+            </div>
+          `,
+          onSubmit: async () => {
+            const payload = {
+              name: el("m-vendor-name").value.trim(),
+              category: el("m-vendor-category").value,
+              email: el("m-vendor-email").value.trim(),
+              phone: el("m-vendor-phone").value.trim(),
+              price: Number(el("m-vendor-price").value) || 0
+            };
+            if (isEdit) {
+              await apiRequest(`/api/vendors/${vendor._id}`, {
+                method: "PUT",
+                body: JSON.stringify(payload)
+              });
+              showToast("Vendor updated successfully.", "success");
+            } else {
+              await apiRequest("/api/vendors", {
+                method: "POST",
+                body: JSON.stringify(payload)
+              });
+              showToast("Vendor added successfully.", "success");
+            }
+            closeModal();
+            await loadAllData();
+          }
+        });
+      }
+
+      async function deleteVendor(id) {
+        if (state.user?.role !== "planner") {
+          showToast("Only the planner can delete vendors.", "error");
+          return;
+        }
+        const vendor = state.vendors.find((v) => v._id === id);
+        if (!window.confirm(`Delete vendor "${vendor?.name || "this record"}"?`)) return;
+        try {
+          await apiRequest(`/api/vendors/${id}`, { method: "DELETE" });
+          showToast("Vendor deleted successfully.", "success");
+          await loadAllData();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }
+
+      // Weddings
+      function openWeddingModal() {
+        if (state.user?.role === "vendor") {
+          showToast("Vendor accounts cannot create weddings.", "info");
+          return;
+        }
+
+        const role = state.user?.role;
+        const userEmail = String(state.user?.email || "").toLowerCase();
+        const availableCouples =
+          role === "couple"
+            ? state.couples.filter((c) =>
+                String(c.email || "").toLowerCase() === userEmail ||
+                String(c.createdBy?.email || "").toLowerCase() === userEmail
+              )
+            : state.couples;
+
+        if (availableCouples.length === 0) {
+          if (role === "couple") {
+            showToast("Add your couple details before creating a wedding.", "info");
+            openCoupleModal(null, true);
+          } else {
+            showToast("Add a couple first before creating a wedding.", "info");
+            setView("couples");
+          }
+          return;
+        }
+
+        const options = availableCouples
+          .map(
+            (c) =>
+              `<option value="${escapeHtml(c._id)}" data-date="${escapeHtml(toDateInputValue(c.weddingDate))}">${escapeHtml(c.names)} — ${escapeHtml(formatDate(c.weddingDate))}</option>`
+          )
+          .join("");
+
+        openModal({
+          title: "Create Wedding",
+          submitText: "Create Wedding",
+          bodyHtml: `
+            <div class="field">
+              <label for="m-wedding-couple">Couple *</label>
+              <select id="m-wedding-couple" class="select" required>${options}</select>
+            </div>
+            <div class="field">
+              <label for="m-wedding-date">Wedding Date *</label>
+              <input id="m-wedding-date" class="input" type="date" required value="${escapeHtml(toDateInputValue(availableCouples[0]?.weddingDate))}" />
+            </div>
+            <p style="font-size:12px; color:var(--text-muted); margin:0;">
+              New weddings start in <strong>planning</strong> status. Assign a venue vendor before confirming.
+            </p>
+          `,
+          onSubmit: async () => {
+            const payload = {
+              couple: el("m-wedding-couple").value,
+              weddingDate: el("m-wedding-date").value
+            };
+            await apiRequest("/api/weddings", {
+              method: "POST",
+              body: JSON.stringify(payload)
+            });
+            showToast("Wedding created successfully.", "success");
+            closeModal();
+            await loadAllData();
+            setView("weddings");
+          }
+        });
+
+        el("m-wedding-couple").addEventListener("change", (e) => {
+          const opt = e.target.selectedOptions[0];
+          if (opt?.dataset.date) el("m-wedding-date").value = opt.dataset.date;
+        });
+      }
+
+      async function assignVendorToWedding(weddingId, vendorId) {
+        if (!vendorId) {
+          showToast("Select a vendor from the dropdown first.", "info");
+          return;
+        }
+        try {
+          const data = await apiRequest(`/api/weddings/${weddingId}/vendors`, {
+            method: "POST",
+            body: JSON.stringify({ vendorId })
+          });
+          showToast(data.message || "Vendor assigned successfully.", "success");
+          await loadAllData();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }
+
+      async function updateWeddingStatus(weddingId, status) {
+        try {
+          const data = await apiRequest(`/api/weddings/${weddingId}/status`, {
+            method: "PATCH",
+            body: JSON.stringify({ status })
+          });
+          showToast(data.message || `Wedding status changed to ${status}.`, "success");
+          await loadAllData();
+        } catch (err) {
+          showToast(err.message, "error");
+        }
+      }
+
+      async function copyText(text, message = "Copied") {
+        try {
+          await navigator.clipboard.writeText(text);
+          showToast(message, "success");
+        } catch {
+          showToast("Could not copy to clipboard.", "error");
+        }
+      }
+
+      async function runSettingsPing() {
+        const box = el("ping-result");
+        box.className = "alert alert-info";
+        box.textContent = "Pinging backend…";
+        box.classList.remove("hidden");
+        const data = await checkHealth();
+        if (data) {
+          box.className = "alert alert-success";
+          box.textContent = `Connected: ${data.message || "API is running"}`;
+        } else {
+          box.className = "alert alert-error";
+          box.textContent = "Could not reach backend. Verify server.js is running and the URL is correct.";
+        }
+      }
+
+      // Wire events
+      document.querySelectorAll("[data-password-toggle]").forEach((button) => {
+        button.addEventListener("click", () => {
+          const input = el(button.dataset.passwordToggle);
+          if (!input) return;
+          const showing = input.type === "text";
+          input.type = showing ? "password" : "text";
+          button.textContent = showing ? "👁" : "🙈";
+          button.setAttribute("aria-label", showing ? "Show password" : "Hide password");
+          button.setAttribute("title", showing ? "Show password" : "Hide password");
+        });
+      });
+
+      document.querySelectorAll(".auth-tab").forEach((tab) => {
+        tab.addEventListener("click", () => {
+          document.querySelectorAll(".auth-tab").forEach((t) => t.classList.remove("active"));
+          tab.classList.add("active");
+          const isLogin = tab.dataset.authTab === "login";
+          el("login-form").classList.toggle("hidden", !isLogin);
+          el("register-form").classList.toggle("hidden", isLogin);
+          setAuthAlert("");
+        });
+      });
+
+      el("login-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setAuthAlert("");
+        const btn = el("login-btn");
+        btn.disabled = true;
+        btn.textContent = "Signing in…";
+        try {
+          const data = await apiRequest("/api/auth/login", {
+            method: "POST",
+            skipAuth: true,
+            body: JSON.stringify({
+              email: el("login-email").value.trim(),
+              password: el("login-password").value
+            })
+          });
+          saveSession(data.token, data.user);
+          showToast(`Welcome back, ${data.user.name}.`, "success");
+          showAppView();
+        } catch (err) {
+          setAuthAlert(err.message, "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Sign In to Workspace";
+        }
+      });
+
+      el("register-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        setAuthAlert("");
+        const btn = el("register-btn");
+        btn.disabled = true;
+        btn.textContent = "Creating account…";
+        try {
+          const email = el("reg-email").value.trim();
+          const password = el("reg-password").value;
+          await apiRequest("/api/auth/register", {
+            method: "POST",
+            skipAuth: true,
+            body: JSON.stringify({
+              name: el("reg-name").value.trim(),
+              email,
+              password,
+              role: el("reg-role").value
+            })
+          });
+          const loginData = await apiRequest("/api/auth/login", {
+            method: "POST",
+            skipAuth: true,
+            body: JSON.stringify({ email, password })
+          });
+          saveSession(loginData.token, loginData.user);
+          showToast("Account saved to MongoDB and signed in.", "success");
+          showAppView();
+          await loadAllData();
+          showRegistrationConfirmedView();
+        } catch (err) {
+          setAuthAlert(err.message, "error");
+        } finally {
+          btn.disabled = false;
+          btn.textContent = "Create Account";
+        }
+      });
+
+      document.querySelectorAll(".nav-btn").forEach((btn) => {
+        btn.addEventListener("click", () => setView(btn.dataset.view));
+      });
+
+      document.querySelectorAll("[data-goto]").forEach((btn) => {
+        btn.addEventListener("click", () => setView(btn.dataset.goto));
+      });
+
+      el("mobile-menu-btn").addEventListener("click", () => {
+        el("sidebar").classList.toggle("open");
+      });
+
+      el("primary-cta").addEventListener("click", () => {
+        VIEW_META[state.view]?.ctaAction();
+      });
+
+      el("refresh-btn").addEventListener("click", () => loadAllData());
+      el("conn-pill").addEventListener("click", () => checkHealth());
+
+      el("logout-btn").addEventListener("click", () => {
+        clearSession();
+        state.couples = [];
+        state.vendors = [];
+        state.weddings = [];
+        showAuthView("");
+        showToast("Signed out.", "info");
+      });
+
+      el("add-couple-btn").addEventListener("click", () => openCoupleModal());
+      el("add-vendor-btn").addEventListener("click", () => openVendorModal());
+      el("add-wedding-btn").addEventListener("click", () => openWeddingModal());
+
+      el("couples-search").addEventListener("input", (e) => {
+        state.couplesSearch = e.target.value;
+        renderCouples();
+      });
+
+      el("vendors-search").addEventListener("input", (e) => {
+        state.vendorsSearch = e.target.value;
+        renderVendors();
+      });
+
+      document.querySelectorAll("[data-status-filter]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          document.querySelectorAll("[data-status-filter]").forEach((b) => b.classList.remove("active"));
+          btn.classList.add("active");
+          state.weddingStatusFilter = btn.dataset.statusFilter;
+          renderWeddings();
+        });
+      });
+
+      el("save-api-base-btn").addEventListener("click", () => {
+        state.apiBase = el("api-base-input").value.trim().replace(/\/+$/, "");
+        localStorage.setItem(STORAGE_API_KEY, state.apiBase);
+        el("auth-api-label").textContent = state.apiBase || `${window.location.origin}/api (proxied)`;
+        runSettingsPing();
+      });
+
+      el("reset-api-base-btn").addEventListener("click", () => {
+        state.apiBase = defaultApiBase;
+        localStorage.removeItem(STORAGE_API_KEY);
+        el("api-base-input").value = state.apiBase;
+        runSettingsPing();
+      });
+
+      el("copy-token-btn").addEventListener("click", () => {
+        if (!state.token) return showToast("No active token.", "info");
+        copyText(`Bearer ${state.token}`, "Authorization header copied");
+      });
+
+      el("modal-close-btn").addEventListener("click", closeModal);
+      el("modal-cancel-btn").addEventListener("click", closeModal);
+      el("modal-backdrop").addEventListener("click", (e) => {
+        if (e.target === el("modal-backdrop")) closeModal();
+      });
+
+      el("modal-form").addEventListener("submit", async (e) => {
+        e.preventDefault();
+        if (!state.modalSubmitHandler) return;
+        const btn = el("modal-submit-btn");
+        btn.disabled = true;
+        try {
+          await state.modalSubmitHandler();
+        } catch (err) {
+          showToast(err.message, "error");
+        } finally {
+          btn.disabled = false;
+        }
+      });
+
+      // Boot
+      if (state.token && state.user) {
+        showAppView();
+      } else {
+        showAuthView();
+      }
+
+      setInterval(() => {
+        if (state.token && state.user) loadAllData();
+      }, 30000);
+
+      document.addEventListener("visibilitychange", () => {
+        if (!document.hidden && state.token && state.user) loadAllData();
+      });
+    })();
+  </script>
+</body>
+</html>

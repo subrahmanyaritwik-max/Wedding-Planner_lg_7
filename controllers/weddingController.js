@@ -21,7 +21,13 @@ async function createWedding(req, res, next) {
 async function getWeddings(req, res, next) {
   try {
     const weddings = await Wedding.find()
-      .populate("couple")
+      .populate({
+        path: "couple",
+        populate: {
+          path: "createdBy",
+          select: "name email"
+        }
+      })
       .populate("venueVendor")
       .populate("assignedVendors");
     res.json(weddings);

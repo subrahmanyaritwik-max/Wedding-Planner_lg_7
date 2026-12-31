@@ -9,7 +9,9 @@ async function seedPlanner() {
       throw new Error("Set MONGODB_URI, PLANNER_EMAIL and PLANNER_PASSWORD in .env first.");
     }
 
-    await mongoose.connect(process.env.MONGODB_URI);
+    await mongoose.connect(process.env.MONGODB_URI, {
+      dbName: process.env.MONGODB_DB_NAME || "test"
+    });
     const email = process.env.PLANNER_EMAIL.toLowerCase();
     const existing = await User.findOne({ email });
 

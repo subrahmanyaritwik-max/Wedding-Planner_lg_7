@@ -6,6 +6,8 @@
   "scripts": {
     "start": "node server.js",
     "dev": "nodemon server.js",
+    "start:frontend": "node frontend/serve.js",
+    "frontend": "node frontend/serve.js",
     "seed:planner": "node scripts/seedPlanner.js"
   },
   "dependencies": {

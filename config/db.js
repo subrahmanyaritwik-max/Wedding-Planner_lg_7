@@ -5,7 +5,9 @@ async function connectDB() {
     throw new Error("MONGODB_URI is missing. Add it to your .env file.");
   }
 
-  await mongoose.connect(process.env.MONGODB_URI);
+  await mongoose.connect(process.env.MONGODB_URI, {
+    dbName: process.env.MONGODB_DB_NAME || "test"
+  });
   console.log("MongoDB connected successfully");
 }
 

@@ -1,0 +1,26 @@
+services:
+  - type: web
+    name: wedding-planner-backend
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm start
+    envVars:
+      - key: MONGODB_URI
+        sync: false
+      - key: MONGODB_DB_NAME
+        value: test
+      - key: JWT_SECRET
+        generateValue: true
+      - key: PLANNER_EMAIL
+        sync: false
+      - key: PLANNER_PASSWORD
+        sync: false
+
+  - type: web
+    name: wedding-planner-frontend
+    runtime: node
+    buildCommand: npm install
+    startCommand: npm run frontend
+    envVars:
+      - key: API_URL
+        value: https://wedding-planner-lg-7.onrender.com
