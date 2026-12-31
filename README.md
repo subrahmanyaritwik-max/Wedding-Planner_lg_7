@@ -51,7 +51,7 @@ The API runs at `http://localhost:5000`.
 ## Deployment
 
 - Backend: https://wedding-planner-lg-7.onrender.com
-- Frontend: https://wedding-planner-lg-7-1.onrender.com
+- Frontend: https://wedding-planner-lg-7-3.onrender.com
 - Frontend deployment: deploy this repository to a Render web service using `npm run frontend`
 - Set `API_URL=https://wedding-planner-lg-7.onrender.com` in the frontend service environment.
 
