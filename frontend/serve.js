@@ -5,7 +5,10 @@ const path = require("path");
 
 const PORT = Number(process.env.FRONTEND_PORT) || 3000;
 const API_URL = new URL(
-  process.env.API_URL || `http://${process.env.API_HOST || "127.0.0.1"}:${process.env.API_PORT || 5000}`
+  process.env.API_URL ||
+  (process.env.RENDER
+    ? "https://wedding-planner-lg-7.onrender.com"
+    : `http://${process.env.API_HOST || "127.0.0.1"}:${process.env.API_PORT || 5000}`)
 );
 const INDEX_FILE = path.join(__dirname, "index.html");
 
